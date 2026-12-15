@@ -1,0 +1,28 @@
+
+name: Package Draft for Review
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare review package
+        run: |
+          mkdir -p review-package
+          if [ -d projects ]; then
+            cp -r projects/. review-package/
+          fi
+          echo "Review package created." > review-package/README.txt
+
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: toon-ki-kahani-review
+          path: review-package/
+          
